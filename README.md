@@ -2,7 +2,7 @@
 
 LingoTrail teaches introductory Spanish and French to English speakers. Each course has 12 lessons across three units, plus translation and listening exercises, vocabulary, stories, grammar quizzes, and progress tracking.
 
-[Play in your browser](https://gabecodez.github.io/language-app/) · [Download test builds from GitHub Actions](https://github.com/gabecodez/language-app/actions/workflows/build.yml) · [Contribute](CONTRIBUTING.md)
+[Play in your browser](https://gabecodez.github.io/lingotrail/) · [Download test builds from GitHub Actions](https://github.com/gabecodez/lingotrail/actions/workflows/build.yml) · [Contribute](CONTRIBUTING.md)
 
 The public web app saves progress in the current browser. Android and iOS save progress on the device and can run lessons offline. Pronunciation depends on the voices available on the device. Progress is independent across browsers, installations, and the self-hosted edition.
 

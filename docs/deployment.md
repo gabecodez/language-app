@@ -2,7 +2,7 @@
 
 ## Public web app
 
-The [build workflow](../.github/workflows/build.yml) tests and builds the web app on pull requests and pushes to `main`. Successful web builds on `main` publish `dist-static/` to [GitHub Pages](https://gabecodez.github.io/language-app/).
+The [build workflow](../.github/workflows/build.yml) tests and builds the web app on pull requests and pushes to `main`. Successful web builds on `main` publish `dist-static/` to [GitHub Pages](https://gabecodez.github.io/lingotrail/).
 
 To publish from a fork, enable **GitHub Actions** as the publishing source under **Settings → Pages**, then run **Build and deploy** on `main`. To use another static host, run `npm ci && npm run build:static` and publish the contents of `dist-static/`. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
@@ -23,7 +23,7 @@ If the app reports missing built files, run `npm run build` before restarting. I
 
 ## Android and iOS builds
 
-Open a successful [workflow run](https://github.com/gabecodez/language-app/actions/workflows/build.yml) on `main` and download its artifacts. GitHub requires sign-in to download Actions artifacts.
+Open a successful [workflow run](https://github.com/gabecodez/lingotrail/actions/workflows/build.yml) on `main` and download its artifacts. GitHub requires sign-in to download Actions artifacts.
 
 | Artifact | How to try it |
 | --- | --- |
