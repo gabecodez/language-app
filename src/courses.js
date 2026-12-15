@@ -81,6 +81,7 @@ const cloze = {
   ],
 };
 
+// IDs are stored with progress. Keep existing unit and lesson positions stable when editing the course.
 for (const [code, course] of Object.entries(courses)) {
   course.units = course.units.map(([title, description, lessons], unit) => ({
     title, description,
@@ -97,6 +98,7 @@ export function getLessons(course) {
 }
 
 export function makeQuestions(lesson, review, questionSet = 2) {
+  // Question set 1 keeps compatibility with older clients. Set 2 ends with the lesson's cloze exercise.
   return lesson.phrases.map(([phrase, meaning], index) => {
     if (index === 3 && questionSet === 2) {
       const [prompt, answer, hint, ...distractors] = lesson.cloze;

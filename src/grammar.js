@@ -1,3 +1,4 @@
+// Each quiz item is [prompt, options, correct option index, explanation]. Indexes start at zero.
 export const grammar = {
   es: [
     {

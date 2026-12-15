@@ -6,6 +6,7 @@ try {
   // The toggle still works for this session if storage is unavailable.
 }
 
+// Each note contains a frequency in Hz, a start offset and duration in seconds, and a peak gain.
 const cues = {
   tap: [[440, 0, 0.055, 0.04]],
   correct: [[523.25, 0, 0.17, 0.085], [659.25, 0.07, 0.19, 0.075], [783.99, 0.14, 0.23, 0.06]],

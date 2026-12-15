@@ -35,6 +35,7 @@ const navItems = [
   ['words', 'book-open', 'Vocabulary'],
   ['progress', 'bar-chart-3', 'Progress'],
 ];
+// Templates are assigned to innerHTML. Escape profile names, search input, and content before interpolating them.
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
@@ -456,6 +457,7 @@ function openLesson(id, mode) {
   if (pending) return;
   const lesson = getLessons(courseData()).find((item) => item.id === id);
   if (!lesson || (!state.completed.includes(id) && currentLesson()?.id !== id)) return;
+  // Keep the attempt ID with the session so retrying a failed save cannot award XP twice.
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   const key = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
   const attemptId = key.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
@@ -580,6 +582,7 @@ function speak(word) {
 }
 
 function focusAfter(selector) {
+  // Rendering replaces the focused element. Move focus to its replacement after the new view is in the DOM.
   onNextPaint = () => app.querySelector(selector)?.focus({ preventScroll: true });
 }
 
@@ -753,6 +756,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// The exercise uses one submit button for checking, moving to the next question, and saving the final attempt.
 document.addEventListener('submit', async (event) => {
   event.preventDefault();
   const form = event.target;

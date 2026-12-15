@@ -20,6 +20,7 @@ function summarize({ settings, attempts, bookmarks, readings, grammar }, today) 
       totals[attempt.day] = (totals[attempt.day] || 0) + attempt.xp;
       if (attempt.day === today && attempt.mode === 'lesson') todayLessons++;
     }
+    // Attempts are newest first, so lessons with equal missed-answer totals keep their recency order after sorting.
     if (attempt.course === course) {
       mistakes.set(attempt.lesson, (mistakes.get(attempt.lesson) || 0) + 4 - attempt.score);
     }
@@ -43,6 +44,7 @@ function setItems(collection, course, item, add = true) {
 }
 
 export async function requestLocal(storage, timeZone, route, body, now) {
+  // Read the last saved snapshot inside the request lock so a second tab can contribute progress safely.
   const saved = await storage.get();
   const progress = saved === null ? {
     settings: { name: 'Trail Learner', course: 'es', goal: 20 },

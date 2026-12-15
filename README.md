@@ -6,6 +6,12 @@ LingoTrail teaches introductory Spanish and French to English speakers. Each cou
 
 The public web app saves progress in the current browser. Android and iOS save progress on the device and can run lessons offline. Pronunciation depends on the voices available on the device. Progress is independent across browsers, installations, and the self-hosted edition.
 
+## Documentation
+
+- [Learner guide](docs/using-lingotrail.md) covers lessons, stories, vocabulary, and saved progress.
+- [Development guide](docs/development.md) covers the project structure, course content, progress rules, and the self-hosted API.
+- [Deployment guide](docs/deployment.md) covers GitHub Pages, Docker, data backups, and mobile builds.
+
 ## Web and mobile builds
 
 Use Node.js 22.21.1 or later. `.node-version` lists the version used in CI.
@@ -41,20 +47,7 @@ docker compose up --build -d
 
 Open the same address. Compose keeps SQLite data in the `learning-data` volume across container restarts and rebuilds.
 
-## Configuration
-
-| Variable | Default | Use |
-| --- | --- | --- |
-| `HOST` | `0.0.0.0` | Server listen address |
-| `PORT` | `5173` | Server listen port |
-| `DATA_DIR` | `./data` | Directory containing the SQLite database. The container uses `/data`. |
-| `COOKIE_SECURE` | unset | Set to `1` when serving the app over HTTPS. |
-
-The server creates a profile per browser and identifies it with a cookie. Progress persists on the server while that browser can access its profile cookie. Separate browsers and devices create separate profiles. The app has no sign-in or account recovery. Pronunciation uses the browser’s speech synthesis and depends on available device voices. Listening exercises include a show-phrase control.
-
-Course content lives in `src/courses.js`. For a filesystem backup, stop the app and copy the SQLite data directory or Docker volume contents.
-
-Run the persistence and lesson-unlock integration test with `npm test`.
+See [self-hosting configuration and backups](docs/deployment.md#self-hosted-web-app) for HTTPS, SQLite storage, and troubleshooting.
 
 ## Artwork and sound
 

@@ -1,3 +1,4 @@
+// Each story fragment contains display text, a gloss, and an optional usage note separated by tildes.
 function line(translation, annotated) {
   return {
     translation,

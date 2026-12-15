@@ -12,7 +12,12 @@ export class ProgressError extends Error {
 export function dayFor(timeZone, now = new Date()) {
   if (typeof timeZone === 'string') {
     try {
-      return new Intl.DateTimeFormat('en-CA', { timeZone, dateStyle: 'short' }).format(now);
+      // Storage and calendar arithmetic use ISO dates. Intl supplies the learner's local Gregorian date parts.
+      const format = new Intl.DateTimeFormat('en', {
+        timeZone, calendar: 'gregory', numberingSystem: 'latn', year: 'numeric', month: '2-digit', day: '2-digit',
+      });
+      const parts = Object.fromEntries(format.formatToParts(now).map(({ type, value }) => [type, value]));
+      return `${parts.year.padStart(4, '0')}-${parts.month}-${parts.day}`;
     } catch (error) {
       if (!(error instanceof RangeError)) throw error;
     }
@@ -34,6 +39,7 @@ export function activity(totals, today) {
   const todayXp = totals[today] || 0;
   const totalXp = Object.values(totals).reduce((total, xp) => total + xp, 0);
   let streak = 0;
+  // A streak earned through yesterday remains active until the current day ends.
   let offset = todayXp ? 0 : -1;
   while (totals[shiftDay(offset)]) {
     streak++;
@@ -62,6 +68,7 @@ export function awardAttempt(completed, { lesson, mode }, { score, prerequisite 
   if (prerequisite && !completed.includes(prerequisite) && !repeat) {
     throw new ProgressError(409, 'Finish the previous lesson to unlock this one.');
   }
+  // A first pass earns 15 XP. Reviews and repeat passes earn 10 XP. Three correct answers are required.
   const xp = score >= 3 ? (mode === 'review' || repeat ? 10 : 15) : 0;
   return { score, xp };
 }

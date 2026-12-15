@@ -44,6 +44,7 @@ db.exec(`
 `);
 
 function getProfile(req, res) {
+  // The opaque cookie points to a SQLite profile. A missing or unknown cookie creates a fresh profile.
   const id = req.headers.cookie?.match(/(?:^|;\s*)trail=([a-f0-9-]{36})(?:;|$)/)?.[1];
   const existing = id && db.prepare('SELECT * FROM profiles WHERE id = ?').get(id);
   if (existing) return existing;
@@ -102,6 +103,7 @@ function recordAttempt(profile, today, body) {
   const { course, lesson: lessonId, mode, attemptId } = body;
   const attempt = validateAttempt(body);
 
+  // Check for duplicate submissions and read prerequisites in the same write transaction that awards XP.
   db.exec('BEGIN IMMEDIATE');
   try {
     const existing = db.prepare('SELECT score, xp FROM attempts WHERE profile = ? AND id = ?').get(profile.id, attemptId);

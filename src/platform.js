@@ -4,6 +4,7 @@ import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import { progressKey, requestLocal } from './local-progress.js';
 
 export const isNative = Capacitor.isNativePlatform();
+// Vite's static mode serves relative assets on Pages and in the native app. The regular web build uses the Node API.
 const useLocalProgress = isNative || import.meta.env.MODE === 'static';
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const storage = isNative ? {
@@ -19,6 +20,7 @@ let pending = Promise.resolve();
 export async function request(route, body) {
   if (useLocalProgress) {
     const run = () => requestLocal(storage, timeZone, route, body);
+    // Serialize reads and writes across tabs with Web Locks, or within the current app session as a fallback.
     if (!isNative && navigator.locks) return navigator.locks.request(progressKey, run);
     const next = pending.then(run);
     pending = next.catch(() => {});
