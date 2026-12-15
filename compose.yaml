@@ -1,0 +1,11 @@
+services:
+  lingotrail:
+    build: .
+    ports:
+      - "5173:5173"
+    volumes:
+      - learning-data:/data
+    restart: unless-stopped
+
+volumes:
+  learning-data:

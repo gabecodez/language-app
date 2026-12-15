@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.gabecodez.lingotrail",
+  "appName": "LingoTrail",
+  "webDir": "dist-static",
+  "android": { "backgroundColor": "#f8f5eb" },
+  "ios": { "backgroundColor": "#f8f5eb" },
+  "plugins": { "SystemBars": { "style": "LIGHT" } }
+}
